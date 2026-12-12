@@ -23,7 +23,6 @@ public class EntityAttackVengeanceBeamConfig extends EntityConfigCommon<IModBase
                 EvilCraft._instance,
                 "attack_vengeance_beam",
                 eConfig -> EntityType.Builder.<EntityAttackVengeanceBeam>of(EntityAttackVengeanceBeam::new, MobCategory.MISC)
-                        .setShouldReceiveVelocityUpdates(true)
         );
     }
 

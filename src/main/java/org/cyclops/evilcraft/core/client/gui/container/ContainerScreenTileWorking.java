@@ -43,8 +43,11 @@ public abstract class ContainerScreenTileWorking<C extends ContainerTileWorking<
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
-        super.extractBackground(guiGraphics, x, y, f);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        int x = guiGraphics.mouseX();
+        int y = guiGraphics.mouseY();
+        float f = guiGraphics.partialTicks();
+        super.extractBackground(guiGraphics);
         upgrades.drawBackground(guiGraphics, leftPos, topPos);
     }
 

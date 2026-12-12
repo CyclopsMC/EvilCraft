@@ -51,7 +51,7 @@ public class GameTestsDarkTank {
 
         // Get the drops via the loot table (which invokes LootFunctionCopyTankData)
         BlockPos absPos = helper.absolutePos(POS);
-        List<ItemStack> drops = Block.getDrops(helper.getBlockState(POS), helper.getLevel(), absPos, tank);
+        List<ItemStack> drops = Block.getDrops(helper.getBlockState(POS), helper.getLevel(), absPos, tank, null, ItemStack.EMPTY);
 
         helper.assertTrue(!drops.isEmpty(), Component.literal("Breaking a Dark Tank should produce drops"));
         ItemStack result = drops.get(0);
@@ -82,7 +82,7 @@ public class GameTestsDarkTank {
 
         // Get the drops via the loot table (which invokes LootFunctionCopyTankData)
         BlockPos absPos = helper.absolutePos(POS);
-        List<ItemStack> drops = Block.getDrops(helper.getBlockState(POS), helper.getLevel(), absPos, tank);
+        List<ItemStack> drops = Block.getDrops(helper.getBlockState(POS), helper.getLevel(), absPos, tank, null, ItemStack.EMPTY);
 
         helper.assertTrue(!drops.isEmpty(), Component.literal("Breaking a Dark Tank should produce drops"));
         ItemStack result = drops.get(0);

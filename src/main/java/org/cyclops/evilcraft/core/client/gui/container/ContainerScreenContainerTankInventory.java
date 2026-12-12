@@ -2,7 +2,7 @@ package org.cyclops.evilcraft.core.client.gui.container;
 
 import com.google.common.collect.Lists;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -81,10 +81,13 @@ public abstract class ContainerScreenContainerTankInventory<C extends ContainerI
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
-        super.extractBackground(guiGraphics, x, y, f);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        int x = guiGraphics.mouseX();
+        int y = guiGraphics.mouseY();
+        float f = guiGraphics.partialTicks();
+        super.extractBackground(guiGraphics);
         if(isShowProgress()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, getGuiTexture(), leftPos + progressTargetX, topPos + progressTargetY, progressX, progressY,
+            guiGraphics.blit(GuiPipeline.TEXTURED, getGuiTexture(), leftPos + progressTargetX, topPos + progressTargetY, progressX, progressY,
                     getProgressXScaled(progressWidth), getProgressYScaled(progressHeight), 256, 256);
         }
     }
@@ -97,7 +100,9 @@ public abstract class ContainerScreenContainerTankInventory<C extends ContainerI
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         drawForgegroundString(guiGraphics);
         FluidStack fluidStack = getMenu().getFluidStack();
         if(shouldRenderTank(fluidStack) && getMenu().getFluidCapacity() > 0) {
@@ -112,8 +117,11 @@ public abstract class ContainerScreenContainerTankInventory<C extends ContainerI
     }
 
     @Override
-    public void drawCurrentScreen(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float gameTicks) {
-        super.drawCurrentScreen(guiGraphics, mouseX, mouseY, gameTicks);
+    public void drawCurrentScreen(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float gameTicks = guiGraphics.partialTicks();
+        super.drawCurrentScreen(guiGraphics);
         drawTooltips(guiGraphics, mouseX, mouseY);
     }
 
@@ -141,11 +149,11 @@ public abstract class ContainerScreenContainerTankInventory<C extends ContainerI
                     level = 0;
                 }
 
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, xOffset, yOffset - textureHeight - verticalOffset, tankWidth, textureHeight);
+                guiGraphics.blitSprite(GuiPipeline.TEXTURED, icon, xOffset, yOffset - textureHeight - verticalOffset, tankWidth, textureHeight);
                 verticalOffset = verticalOffset + 16;
             }
 
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, xOffset, yOffset - tankHeight, tankX, tankY, tankWidth, tankHeight, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, texture, xOffset, yOffset - tankHeight, tankX, tankY, tankWidth, tankHeight, 256, 256);
         }
     }
 

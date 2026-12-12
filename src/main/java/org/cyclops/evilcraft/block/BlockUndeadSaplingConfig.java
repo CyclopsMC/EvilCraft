@@ -4,10 +4,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.evilcraft.EvilCraft;
@@ -24,7 +25,6 @@ public class BlockUndeadSaplingConfig extends BlockConfigCommon<IModBase> {
     public static final ResourceKey<Feature> UNDEAD_TREE = ResourceKey
             .create(Registries.FEATURE, Identifier.fromNamespaceAndPath(Reference.MOD_ID, "tree_undead"));
     public static final TreeGrower UNDEAD_TREE_GROWER = new TreeGrower(
-            Reference.MOD_ID + ":menril_sapling",
             WeightedList.of(UNDEAD_TREE),
             WeightedList.of(), // Mega trees
             WeightedList.of(), // Flower trees
@@ -39,8 +39,9 @@ public class BlockUndeadSaplingConfig extends BlockConfigCommon<IModBase> {
                         .noCollision()
                         .randomTicks()
                         .strength(0)
-                        .sound(SoundType.GRASS)),
-                getDefaultItemConstructor(EvilCraft._instance)
+                        .sound(BlockSoundSets.GRASS)),
+                getDefaultItemConstructor(EvilCraft._instance,
+                        properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW))
         );
     }
 }

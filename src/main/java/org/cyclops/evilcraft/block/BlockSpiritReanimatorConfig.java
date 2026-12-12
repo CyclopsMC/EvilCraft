@@ -1,7 +1,7 @@
 package org.cyclops.evilcraft.block;
 
 import com.google.common.collect.Sets;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.evilcraft.EvilCraft;
 import org.cyclops.evilcraft.core.blockentity.upgrade.Upgrades;
@@ -33,7 +33,7 @@ public class BlockSpiritReanimatorConfig extends UpgradableBlockContainerConfig 
                 (eConfig, properties) -> new BlockSpiritReanimator(properties
                         .requiresCorrectToolForDrops()
                         .strength(5.0F)
-                        .sound(SoundType.STONE)),
+                        .sound(BlockSoundSets.STONE)),
                 (eConfig, block) -> new ItemBlockFluidContainer(block, eConfig.createDefaultItemProperties())
         );
     }

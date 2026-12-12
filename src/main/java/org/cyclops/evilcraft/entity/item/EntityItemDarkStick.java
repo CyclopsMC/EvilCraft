@@ -73,7 +73,7 @@ public class EntityItemDarkStick extends EntityItemDefinedRotation {
         // Inspired by LocateCommand
         Registry<Structure> registry = level().registryAccess().lookupOrThrow(Registries.STRUCTURE);
         HolderSet<Structure> holderset = registry
-                .get(RegistryEntries.STRUCTURE_DARK_TEMPLE.getKey())
+                .get(RegistryEntries.STRUCTURE_DARK_TEMPLE.key())
                 .map(HolderSet::direct)
                 .orElseThrow();
 

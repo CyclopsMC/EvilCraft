@@ -4,12 +4,13 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
+import net.minecraft.world.entity.MoveSimulationType;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -19,10 +20,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
 import org.apache.commons.lang3.tuple.Triple;
 import org.cyclops.cyclopscore.helper.IModHelpers;
 import org.cyclops.evilcraft.RegistryEntries;
@@ -479,9 +480,9 @@ public class EntityBroom extends Entity {
         lastPlayerSpeed = playerSpeed;
 
         // Apply water speed
-        if (this.wasTouchingWater) {
+        if (this.isInWater()) {
             // Apply a log-scale
-            float waterMovementFactor = Mth.clamp(
+            float waterMovementFactor = Math.clamp(
                     getModifier(BroomModifiers.SWIMMING) / BroomModifiers.SWIMMING.getMaxTierValue(), 0F, 1F);
             waterMovementFactor = (float) Math.log10(1 + waterMovementFactor * 9);
             playerSpeed *= waterMovementFactor;
@@ -531,8 +532,14 @@ public class EntityBroom extends Entity {
     }
 
     @Override
-    public boolean canBeRiddenUnderFluidType(FluidType type, Entity rider) {
-        return getModifier(BroomModifiers.SWIMMING) > 0;
+    public MoveSimulationType getMoveSimulationType() {
+        // Movement is computed on both the server and the riding client
+        return MoveSimulationType.AUTHORITATIVE_SIDE_AND_SERVER;
+    }
+
+    @Override
+    public boolean dismountsUnderFluid(Holder<Fluid> fluid, Entity rider) {
+        return getModifier(BroomModifiers.SWIMMING) <= 0;
     }
 
     @Override

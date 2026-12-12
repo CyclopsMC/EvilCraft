@@ -2,7 +2,7 @@ package org.cyclops.evilcraft.block;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.evilcraft.EvilCraft;
 import org.cyclops.evilcraft.core.blockentity.upgrade.Upgrades;
@@ -57,7 +57,7 @@ public class BlockSpiritFurnaceConfig extends UpgradableBlockContainerConfig {
                 (eConfig, properties) -> new BlockSpiritFurnace(properties
                         .requiresCorrectToolForDrops()
                         .strength(5.0F)
-                        .sound(SoundType.STONE)
+                        .sound(BlockSoundSets.STONE)
                         .isValidSpawn((_, _, _, _) -> false)),
                 (eConfig, block) -> new ItemBlockFluidContainer(block, eConfig.createDefaultItemProperties())
         );

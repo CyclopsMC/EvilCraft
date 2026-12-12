@@ -5,6 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.cyclops.cyclopscore.inventory.slot.SlotFluidContainer;
 import org.cyclops.cyclopscore.inventory.slot.SlotRemoveOnly;
@@ -84,11 +85,11 @@ public class ContainerSpiritReanimator extends ContainerTileWorking<BlockEntityS
 
         // Adding inventory
         addSlot(new SlotFluidContainer(inventory, BlockEntitySpiritReanimator.SLOT_CONTAINER,
-                SLOT_CONTAINER_X, SLOT_CONTAINER_Y,
+                SLOT_CONTAINER_X, SLOT_CONTAINER_Y, Slot.Section.INPUT,
                 RegistryEntries.FLUID_BLOOD.get())); // Container emptier
         addSlot(new SlotWorking<BlockEntitySpiritReanimator>(BlockEntitySpiritReanimator.SLOT_BOX, SLOT_BOX_X, SLOT_BOX_Y, this, playerInventory.player.level())); // Box slot
-        addSlot(new SlotSingleIngredient(inventory, BlockEntitySpiritReanimator.SLOT_EGG, SLOT_EGG_X, SLOT_EGG_Y, Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(ItemTags.EGGS))));
-        addSlot(new SlotRemoveOnly(inventory, BlockEntitySpiritReanimator.SLOTS_OUTPUT, SLOT_OUTPUT_X, SLOT_OUTPUT_Y));
+        addSlot(new SlotSingleIngredient(inventory, BlockEntitySpiritReanimator.SLOT_EGG, SLOT_EGG_X, SLOT_EGG_Y, Slot.Section.INPUT, Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(ItemTags.EGGS))));
+        addSlot(new SlotRemoveOnly(inventory, BlockEntitySpiritReanimator.SLOTS_OUTPUT, SLOT_OUTPUT_X, SLOT_OUTPUT_Y, Slot.Section.RESULT));
 
         this.addUpgradeInventory(UPGRADE_INVENTORY_OFFSET_X, UPGRADE_INVENTORY_OFFSET_Y, BlockEntitySpiritReanimator.SLOTS);
 

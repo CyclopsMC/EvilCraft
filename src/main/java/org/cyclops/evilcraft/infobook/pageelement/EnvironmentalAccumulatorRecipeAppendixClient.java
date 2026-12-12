@@ -5,7 +5,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.client.gui.components.MultiLineLabel;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
@@ -83,10 +83,10 @@ public class EnvironmentalAccumulatorRecipeAppendixClient extends RecipeAppendix
         // Draw weathers
         Integer inputX = X_ICON_OFFSETS.get(display.inputWeather());
         if(inputX != null) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, WEATHERS, x + SLOT_OFFSET_X, y + Y_START, inputX, 0, 16, 16, 2565, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, WEATHERS, x + SLOT_OFFSET_X, y + Y_START, inputX, 0, 16, 16, 2565, 256);
             gui.drawOuterBorder(guiGraphics, x + SLOT_OFFSET_X, y + Y_START, SLOT_SIZE, SLOT_SIZE, 1, 1, 1, 0.2f);
             Integer outputX = X_ICON_OFFSETS.get(display.outputWeather());
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, WEATHERS, x + EnvironmentalAccumulatorRecipeAppendix.START_X_RESULT, y + Y_START, outputX, 0, 16, 16, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, WEATHERS, x + EnvironmentalAccumulatorRecipeAppendix.START_X_RESULT, y + Y_START, outputX, 0, 16, 16, 256, 256);
             gui.drawOuterBorder(guiGraphics, x + EnvironmentalAccumulatorRecipeAppendix.START_X_RESULT, y + Y_START, SLOT_SIZE, SLOT_SIZE, 1, 1, 1, 0.2f);
         }
         if(sanguinary) {

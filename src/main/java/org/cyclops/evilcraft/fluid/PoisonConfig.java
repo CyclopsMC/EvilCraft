@@ -19,19 +19,14 @@ public class PoisonConfig extends FluidConfigNeoForge {
         super(
                 EvilCraft._instance,
                 "poison",
-                fluidConfig -> getDefaultFluidProperties(fluidConfig,
-                        builder -> builder
-                                .density(1000)
-                                .viscosity(1000)
-                                .temperature(290)
-                                .isWaterLike(true)
+                fluidConfig -> createDefaultFluid(properties -> properties
+                                .bucketItem(RegistryEntries.ITEM_BUCKET_POISON.key())
+                                .soundEvent(SoundEvents.BUCKET_FILL)
                                 .rarity(Rarity.UNCOMMON)
-                                .descriptionId("block.evilcraft.poison")
-                                .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
-                                .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH))
-                        .bucket(RegistryEntries.ITEM_BUCKET_POISON::get)
-                        .block(RegistryEntries.BLOCK_POISON::get)
+                                .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH)
+                                .descriptionId("block.evilcraft.poison"),
+                        RegistryEntries.BLOCK_POISON::get)
         );
     }
 

@@ -3,7 +3,6 @@ package org.cyclops.evilcraft.client.particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.Mth;
 
 /**
  * A fart special effect.
@@ -64,7 +63,7 @@ public class ParticleFart extends SingleQuadParticle {
 
     @Override
     public float getQuadSize(float p_217561_1_) {
-        return this.quadSize * Mth.clamp(((float)this.age + p_217561_1_) / (float)this.lifetime * 32.0F, 0.0F, 1.0F);
+        return this.quadSize * Math.clamp(((float)this.age + p_217561_1_) / (float)this.lifetime * 32.0F, 0.0F, 1.0F);
     }
 
 }

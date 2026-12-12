@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.evilcraft.EvilCraft;
@@ -18,7 +18,7 @@ public class BlockLightningBombConfig extends BlockConfigCommon<IModBase> {
             "lightning_bomb",
                 (eConfig, properties) -> new BlockLightningBomb(properties
                         .strength(0.0F)
-                        .sound(SoundType.GRAVEL)),
+                        .sound(BlockSoundSets.GRAVEL)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }

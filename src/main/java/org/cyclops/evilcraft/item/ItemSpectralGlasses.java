@@ -42,16 +42,11 @@ public class ItemSpectralGlasses extends Item {
     }
 
     @Override
-    public EquipmentSlot getEquipmentSlot(ItemStack stack) {
-        return EquipmentSlot.HEAD;
-    }
-
-    @Override
     public InteractionResult use(Level worldIn, Player playerIn, InteractionHand hand) {
         ItemStack itemStackIn = playerIn.getItemInHand(hand);
-        ItemStack existingStack = playerIn.getItemBySlot(getEquipmentSlot(itemStackIn));
+        ItemStack existingStack = playerIn.getItemBySlot(EquipmentSlot.HEAD);
         if (existingStack.isEmpty()) {
-            playerIn.setItemSlot(getEquipmentSlot(itemStackIn), itemStackIn.copy());
+            playerIn.setItemSlot(EquipmentSlot.HEAD, itemStackIn.copy());
             itemStackIn.shrink(1);
             return InteractionResult.SUCCESS.heldItemTransformedTo(itemStackIn);
         }

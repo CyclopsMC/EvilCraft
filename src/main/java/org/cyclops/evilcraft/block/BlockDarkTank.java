@@ -109,8 +109,7 @@ public class BlockDarkTank extends BlockWithEntity implements IBlockTank {
     public int getLightEmission(BlockState state, BlockGetter world, BlockPos pos) {
         return IModHelpers.get().getBlockEntityHelpers().get(world, pos, BlockEntityDarkTank.class)
                 .map(tile -> tile.getTank().getFluidType() != null
-                        ? (int) Math.min(15, tile.getFillRatio() * tile.getTank().getFluidType()
-                            .getFluidType().getLightLevel(tile.getTank().getFluid()) * 15)
+                        ? (int) Math.min(15, tile.getFillRatio() * tile.getTank().getFluidType().getLightEmission() * 15)
                         : 0)
                 .orElse(0);
     }

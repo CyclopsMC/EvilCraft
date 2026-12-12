@@ -13,7 +13,7 @@ import org.cyclops.evilcraft.EvilCraft;
  */
 public class BlockEternalWaterConfig extends BlockConfigCommon<IModBase> {
 
-    @ConfigurablePropertyCommon(category = "block", comment = "If the Eternal Water Block should auto-output water to adjacent blocks by default.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "block", comment = "If the Eternal Water Block should auto-output water to adjacent blocks by default.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static boolean autoOutputDefault = true;
 
     public BlockEternalWaterConfig() {

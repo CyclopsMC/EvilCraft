@@ -92,7 +92,7 @@ public class RenderBlockEntityDarkTank implements BlockEntityRenderer<BlockEntit
         FluidStack fluid = renderState.fluid;
         IModHelpersNeoForge.get().getRenderHelpers().renderFluidContext(fluid, poseStack, () -> {
             float height = (float) (renderState.fillRatio * 0.99F);
-            int brightness = Math.max(renderState.lightCoords, fluid.getFluid().getFluidType().getLightLevel(fluid));
+            int brightness = Math.max(renderState.lightCoords, fluid.getFluid().getLightEmission());
             renderFluidSides(height, renderState.fluid, renderState.enabled, brightness, poseStack, submitNodeCollector);
         });
     }

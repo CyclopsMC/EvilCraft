@@ -1,7 +1,7 @@
 package org.cyclops.evilcraft.block;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.evilcraft.EvilCraft;
@@ -20,7 +20,7 @@ public class BlockBloodyCobblestoneConfig extends BlockConfigCommon<IModBase> {
                 (eConfig, properties) -> new Block(properties
                         .requiresCorrectToolForDrops()
                         .strength(1.5F, 10.0F)
-                        .sound(SoundType.STONE)),
+                        .sound(BlockSoundSets.STONE)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }

@@ -119,7 +119,7 @@ public class ItemWerewolfFlesh extends Item {
                     player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,
                             getPowerDuration(itemStack) * 20, 1));
                 }
-                world.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.ANGRY).adultSounds().hurtSound(), SoundSource.HOSTILE, 0.5F,
+                world.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.ANGRY).adultSounds().hurtSound().orElseThrow(), SoundSource.HOSTILE, 0.5F,
                         world.getRandom().nextFloat() * 0.1F + 0.9F);
             } else if (isPower(world)) {
                 FoodProperties foodProperties = itemStack.get(DataComponents.FOOD);
@@ -137,14 +137,14 @@ public class ItemWerewolfFlesh extends Item {
                     player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,
                             getPowerDuration(itemStack) * 20, 2));
                 }
-                world.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.ANGRY).adultSounds().whineSound(), SoundSource.HOSTILE, 0.5F,
+                world.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.ANGRY).adultSounds().whineSound().orElseThrow(), SoundSource.HOSTILE, 0.5F,
                         world.getRandom().nextFloat() * 0.1F + 0.9F);
             } else {
                 if (!world.isClientSide()) {
                     player.addEffect(new MobEffectInstance(MobEffects.POISON,
                             POISON_DURATION * 20, 1));
                 }
-                world.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.SAD).adultSounds().hurtSound(), SoundSource.HOSTILE, 0.5F,
+                world.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.SAD).adultSounds().hurtSound().orElseThrow(), SoundSource.HOSTILE, 0.5F,
                         world.getRandom().nextFloat() * 0.1F + 0.9F);
             }
             itemStack.get(DataComponents.CONSUMABLE).onConsume(world, entity, itemStack);

@@ -6,7 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
@@ -29,14 +29,14 @@ public class BlockBloodWaxedCoalConfig extends BlockConfigCommon<IModBase> {
                 (eConfig, properties) -> new Block(properties
                         .requiresCorrectToolForDrops()
                         .strength(3.0F, 5.0F)
-                        .sound(SoundType.METAL)) {
+                        .sound(BlockSoundSets.METAL)) {
                     @Override
-                    public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    public int getIgniteOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
                         return 5;
                     }
 
                     @Override
-                    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    public int getBurnOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
                         return 5;
                     }
                 },

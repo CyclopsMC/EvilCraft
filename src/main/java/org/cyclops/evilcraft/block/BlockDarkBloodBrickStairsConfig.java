@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.StairBlock;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -22,7 +22,7 @@ public class BlockDarkBloodBrickStairsConfig extends BlockConfigCommon<IModBase>
                         properties
                                 .requiresCorrectToolForDrops()
                                 .strength(5.0F)
-                                .sound(SoundType.STONE)),
+                                .sound(BlockSoundSets.STONE)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }

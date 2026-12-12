@@ -152,7 +152,7 @@ public class BlockEntangledChalice extends BlockWithEntity implements IInformati
             BlockEntityEntangledChalice tank = (BlockEntityEntangledChalice) tile;
             Fluid fluidType = tank.getTank().getFluidType();
             if(fluidType != null) {
-                return (int) Math.min(15, tank.getFillRatio() * fluidType.getFluidType().getLightLevel());
+                return (int) Math.min(15, tank.getFillRatio() * fluidType.getLightEmission());
             }
         }
         return 0;

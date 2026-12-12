@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.evilcraft.EvilCraft;
@@ -18,7 +18,7 @@ public class BlockSpiritPortalConfig extends BlockConfigCommon<IModBase> {
                 "spirit_portal",
                 (eConfig, properties) -> new BlockSpiritPortal(properties
                         .strength(50.0F, 6000000.0F)
-                        .sound(SoundType.WOOL)
+                        .sound(BlockSoundSets.WOOL)
                         .lightLevel((state) -> 8)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
