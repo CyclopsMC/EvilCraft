@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.cyclops.cyclopscore.gametest.GameTest;
+import org.cyclops.cyclopscore.gametest.GameTestHelpers;
 import org.cyclops.evilcraft.Reference;
 import org.cyclops.evilcraft.RegistryEntries;
 import org.cyclops.evilcraft.block.BlockBoxOfEternalClosure;
@@ -39,9 +40,8 @@ public class GameTestsVengeanceSpirits {
         spirit.setFrozenDuration(200);
 
         // Let player use vengeance focus
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = GameTestHelpers.makeMockPlayer(helper, GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS.north())));
-        player.setYRot(0F);
         player.setXRot(25F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistryEntries.ITEM_VENGEANCE_FOCUS));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -66,9 +66,8 @@ public class GameTestsVengeanceSpirits {
         spirit.setInnerEntityType(EntityTypes.ZOMBIE);
 
         // Let player use vengeance focus
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = GameTestHelpers.makeMockPlayer(helper, GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS.north())));
-        player.setYRot(0F);
         player.setXRot(25F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistryEntries.ITEM_VENGEANCE_FOCUS));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -97,7 +96,7 @@ public class GameTestsVengeanceSpirits {
         box.closeImmediately();
 
         // Open box
-        helper.getBlockState(POS.above()).useWithoutItem(helper.getLevel(), helper.makeMockPlayer(GameType.SURVIVAL), new BlockHitResult(Vec3.atCenterOf(helper.absolutePos(POS.above())), Direction.DOWN, helper.absolutePos(POS.above()), false));
+        helper.getBlockState(POS.above()).useWithoutItem(helper.getLevel(), GameTestHelpers.makeMockPlayer(helper, GameType.SURVIVAL), new BlockHitResult(Vec3.atCenterOf(helper.absolutePos(POS.above())), Direction.DOWN, helper.absolutePos(POS.above()), false));
 
         helper.succeedWhen(() -> {
             helper.assertFalse(box.hasSpirit(), Component.literal("Box is not empty"));
@@ -120,9 +119,8 @@ public class GameTestsVengeanceSpirits {
         helper.setBlock(POS.south().south(), Blocks.STONE);
 
         // Let player use piercing vengeance focus
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = GameTestHelpers.makeMockPlayer(helper, GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)));
-        player.setYRot(0F);
         player.setXRot(15F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistryEntries.ITEM_PIERCING_VENGEANCE_FOCUS));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -163,9 +161,8 @@ public class GameTestsVengeanceSpirits {
         spirit.setFrozenDuration(200);
 
         // Shoot horizontally from eye height, which is above the dummy 1x1 hitbox
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = GameTestHelpers.makeMockPlayer(helper, GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS.above())));
-        player.setYRot(0F);
         player.setXRot(0F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistryEntries.ITEM_PIERCING_VENGEANCE_FOCUS));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -187,7 +184,7 @@ public class GameTestsVengeanceSpirits {
         // so shouldDirectSpiritToPlayer returns true and the spawned spirit targets the player.
         // The ring is removed immediately after the kill to prevent inventoryTick from calling
         // toggleVengeanceArea(enableVengeance=false) which would otherwise clear the spirit's target.
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = GameTestHelpers.makeMockPlayer(helper, GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)));
         player.getInventory().setItem(0, new ItemStack(RegistryEntries.ITEM_VENGEANCE_RING));
         zombie.hurt(helper.getLevel().damageSources().playerAttack(player), 100f);
@@ -216,9 +213,8 @@ public class GameTestsVengeanceSpirits {
         zombie.setHealth(1);
 
         // Let player kill zombie
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = GameTestHelpers.makeMockPlayer(helper, GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)));
-        player.setYRot(0F);
         player.setXRot(1F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
         helper.onEachTick(() -> player.attack(zombie));
@@ -266,7 +262,7 @@ public class GameTestsVengeanceSpirits {
         // Place a box containing a player, as found in loot
         ItemStack boxFilled = new ItemStack(RegistryEntries.ITEM_BOX_OF_ETERNAL_CLOSURE);
         BlockBoxOfEternalClosure.setPlayerContent(boxFilled, UUID.fromString("068d4de0-3a75-4c6a-9f01-8c37e16a394c"), "kroeserr");
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = GameTestHelpers.makeMockPlayer(helper, GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, boxFilled);
         BlockPos posFloor = helper.absolutePos(POS);
         boxFilled.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(posFloor).add(0, 0.5, 0), Direction.UP, posFloor, false)));
