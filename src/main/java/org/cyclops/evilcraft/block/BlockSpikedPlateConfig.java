@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -27,7 +27,7 @@ public class BlockSpikedPlateConfig extends BlockConfigCommon<IModBase> {
                 (eConfig, properties) -> new BlockSpikedPlate(properties
                         .requiresCorrectToolForDrops()
                         .strength(2.0F)
-                        .sound(SoundType.STONE)
+                        .sound(BlockSoundSets.STONE)
                         .noCollision()
                         .isValidSpawn((state, level, pos, type) -> false)),
                 getDefaultItemConstructor(EvilCraft._instance)

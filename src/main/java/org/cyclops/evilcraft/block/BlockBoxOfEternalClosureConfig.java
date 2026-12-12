@@ -5,7 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.DefaultDataComponentsBoundEvent;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockClientConfig;
@@ -34,7 +34,7 @@ public class BlockBoxOfEternalClosureConfig extends BlockConfigCommon<ModBaseNeo
                 (eConfig, properties) -> new BlockBoxOfEternalClosure(properties
                         .requiresCorrectToolForDrops()
                         .strength(2.5F)
-                        .sound(SoundType.METAL)),
+                        .sound(BlockSoundSets.METAL)),
                 (eConfig, block) -> new ItemBlockBoxOfEternalClosure(block, eConfig.createDefaultItemProperties())
         );
         NeoForge.EVENT_BUS.addListener(this::onDefaultDataComponentsBound);

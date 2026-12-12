@@ -4,6 +4,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.cyclops.cyclopscore.inventory.slot.SlotExtended;
 import org.cyclops.evilcraft.core.blockentity.BlockEntityWorking;
@@ -35,7 +36,7 @@ public abstract class ContainerTileWorking<T extends BlockEntityWorking<T, ?>> e
         int upgradeSlots = BlockEntityWorking.INVENTORY_SIZE_UPGRADES;
         int amount = 0;
         for(int i = slotStart; i < slotStart + upgradeSlots; i++) {
-            addSlot(new SlotExtended(inventory, i, offsetX, offsetY + amount * ITEMBOX) {
+            addSlot(new SlotExtended(inventory, i, offsetX, offsetY + amount * ITEMBOX, Slot.Section.INPUT) {
 
                 private ItemStack lastSlotContents = getItem();
 

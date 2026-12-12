@@ -20,7 +20,7 @@ public class SlotWorking<T extends BlockEntityWorking<T, ?>> extends Slot {
     private final Level world;
 
     public SlotWorking(int index, int x, int y, ContainerTileWorking<T> container, Level world) {
-        super(container.getContainerInventory(), index, x, y);
+        super(container.getContainerInventory(), index, x, y, Section.INPUT);
         this.container = container;
         this.lastSlotContents = getItem();
         this.world = world;

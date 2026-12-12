@@ -3,6 +3,7 @@ package org.cyclops.evilcraft.inventory.container;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Items;
 import org.cyclops.cyclopscore.inventory.ItemLocation;
 import org.cyclops.cyclopscore.inventory.container.ItemInventoryContainer;
@@ -29,7 +30,7 @@ public class ContainerPrimedPendant extends ItemInventoryContainer<ItemPrimedPen
     public ContainerPrimedPendant(int id, Inventory inventory, ItemLocation itemLocation) {
         super(RegistryEntries.CONTAINER_PRIMED_PENDANT.get(), id, inventory, itemLocation);
         addSlot(new SlotSingleItem(getItem().getSupplementaryInventory(player, itemLocation),
-                0, SLOT_X, SLOT_Y, Items.POTION));
+                0, SLOT_X, SLOT_Y, Slot.Section.INPUT, Items.POTION));
         this.addPlayerInventory(player.getInventory(), INVENTORY_OFFSET_X, INVENTORY_OFFSET_Y);
     }
 

@@ -102,7 +102,7 @@ public class RenderBlockEntityPurifier implements BlockEntityRenderer<BlockEntit
         FluidStack fluid = renderState.fluid;
         IModHelpersNeoForge.get().getRenderHelpers().renderFluidContext(fluid, poseStack, () -> {
             float height = (float) ((fluid.getAmount() * 0.7D) / renderState.capacity + 0.23D + 0.01D);
-            int brightness = Math.max(renderState.lightCoords, fluid.getFluid().getFluidType().getLightLevel(fluid));
+            int brightness = Math.max(renderState.lightCoords, fluid.getFluid().getLightEmission());
             int l2 = brightness >> 0x10 & 0xFFFF;
             int i3 = brightness & 0xFFFF;
 
@@ -190,9 +190,9 @@ public class RenderBlockEntityPurifier implements BlockEntityRenderer<BlockEntit
         float f4 = Mth.frac(f3 + 0.25F) * 1.6F - 0.3F;
         float f5 = Mth.frac(f3 + 0.75F) * 1.6F - 0.3F;
         float f6 = Mth.lerp(partialTickTime, renderState.oOpen, renderState.open);
-        this.enchantmentBook.setupAnim(BookModel.State.forAnimation(rotation, Mth.clamp(f4, 0.0F, 1.0F), Mth.clamp(f5, 0.0F, 1.0F), f6));
+        this.enchantmentBook.setupAnim(BookModel.State.forAnimation(rotation, Math.clamp(f4, 0.0F, 1.0F), Math.clamp(f5, 0.0F, 1.0F), f6));
         SpriteId material = itemStack.getItem() == DisenchantPurifyAction.ALLOWED_BOOK.get() ? TEXTURE_BLOOK : EnchantTableRenderer.BOOK_TEXTURE;
-        BookModel.State bookmodel$state = BookModel.State.forAnimation(tick, Mth.clamp(f4, 0.0F, 1.0F), Mth.clamp(f5, 0.0F, 1.0F), renderState.open);
+        BookModel.State bookmodel$state = BookModel.State.forAnimation(tick, Math.clamp(f4, 0.0F, 1.0F), Math.clamp(f5, 0.0F, 1.0F), renderState.open);
         submitNodeCollector.submitModel(this.enchantmentBook, bookmodel$state, poseStack, renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, material, this.sprites, 0);
         if (renderState.breakProgress != null) {
             submitNodeCollector.order(1)

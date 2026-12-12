@@ -3,14 +3,13 @@ package org.cyclops.evilcraft.entity.item;
 import com.google.common.collect.Sets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ImposterProtoChunk;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -116,57 +114,24 @@ public class EntityBiomeExtract extends EntityThrowable {
      * @param biome The biome to change to.
      */
     public static void setBiome(ServerLevel world, BlockPos posIn, Holder<Biome> biome) {
-        BiomeManager biomeManager = world.getBiomeManager();
-        // Worldgen applies some funk "magnifier" position transformation to a "noise position",
-        // which can change the pos into some other internal pos.
-        // We copied the logic in BiomeManager#getBiome below:
-        int i = posIn.getX() - 2;
-        int j = posIn.getY() - 2;
-        int k = posIn.getZ() - 2;
-        int l = i >> 2;
-        int i1 = j >> 2;
-        int j1 = k >> 2;
-        double d0 = (double)(i & 3) / 4.0D;
-        double d1 = (double)(j & 3) / 4.0D;
-        double d2 = (double)(k & 3) / 4.0D;
-        int k1 = 0;
-        double d3 = Double.POSITIVE_INFINITY;
-
-        for(int l1 = 0; l1 < 8; ++l1) {
-            boolean flag = (l1 & 4) == 0;
-            boolean flag1 = (l1 & 2) == 0;
-            boolean flag2 = (l1 & 1) == 0;
-            int i2 = flag ? l : l + 1;
-            int j2 = flag1 ? i1 : i1 + 1;
-            int k2 = flag2 ? j1 : j1 + 1;
-            double d4 = flag ? d0 : d0 - 1.0D;
-            double d5 = flag1 ? d1 : d1 - 1.0D;
-            double d6 = flag2 ? d2 : d2 - 1.0D;
-            double d7 = BiomeManager.getFiddledDistance(biomeManager.biomeZoomSeed, i2, j2, k2, d4, d5, d6);
-            if (d3 > d7) {
-                k1 = l1;
-                d3 = d7;
-            }
-        }
-
-        int l2 = (k1 & 4) == 0 ? l : l + 1;
-        int i3 = (k1 & 2) == 0 ? i1 : i1 + 1;
-        int j3 = (k1 & 1) == 0 ? j1 : j1 + 1;
-
-        // Update biome data in chunk
-        ChunkAccess chunk = world.getChunk(QuartPos.toSection(l2), QuartPos.toSection(j3), ChunkStatus.BIOMES, false);
+        ChunkAccess chunk = world.getChunk(SectionPos.blockToSectionCoord(posIn.getX()), SectionPos.blockToSectionCoord(posIn.getZ()), ChunkStatus.BIOMES, false);
         if (chunk instanceof ImposterProtoChunk) {
             chunk = ((ImposterProtoChunk) chunk).getWrapped();
         }
         if(chunk != null) {
-            // Update biome in chunk
-            // Based on ChunkAccess#getNoiseBiome
-            int minBuildHeight = QuartPos.fromBlock(chunk.getMinY());
-            int maxHeight = minBuildHeight + QuartPos.fromBlock(chunk.getHeight()) - 1;
-            int dummyY = Mth.clamp(i3, minBuildHeight, maxHeight);
-            int sectionIndex = chunk.getSectionIndex(QuartPos.toBlock(dummyY));
-            //chunk.sections[sectionIndex].getNoiseBiome(l2 & 3, dummyY & 3, j3 & 3);
-            ((PalettedContainer<Holder<Biome>>) chunk.sections[sectionIndex].getBiomes()).set(l2 & 3, dummyY & 3, j3 & 3, biome);
+            // Biomes are stored per block, so update the 4x4x4 cell around the position to keep the old spread granularity
+            int y = Math.clamp(posIn.getY(), chunk.getMinY(), chunk.getMaxY());
+            PalettedContainer<Holder<Biome>> biomes = (PalettedContainer<Holder<Biome>>) chunk.sections[chunk.getSectionIndex(y)].getBiomes();
+            int x0 = SectionPos.sectionRelative(posIn.getX()) & ~3;
+            int y0 = SectionPos.sectionRelative(y) & ~3;
+            int z0 = SectionPos.sectionRelative(posIn.getZ()) & ~3;
+            for (int dx = 0; dx < 4; dx++) {
+                for (int dy = 0; dy < 4; dy++) {
+                    for (int dz = 0; dz < 4; dz++) {
+                        biomes.set(x0 + dx, y0 + dy, z0 + dz, biome);
+                    }
+                }
+            }
 
             chunk.markUnsaved();
         } else {

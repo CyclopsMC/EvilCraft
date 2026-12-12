@@ -1,8 +1,7 @@
 package org.cyclops.evilcraft.block;
 
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockClientConfig;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.ModBaseNeoForge;
@@ -16,8 +15,8 @@ import org.cyclops.evilcraft.client.render.model.ModelBoxOfEternalClosureBaked;
 public class BlockBoxOfEternalClosureConfigClient extends BlockClientConfig<ModBaseNeoForge<?>> {
     public BlockBoxOfEternalClosureConfigClient(BlockConfigCommon<ModBaseNeoForge<?>> blockConfig) {
         super(blockConfig);
-        blockConfig.getMod().getModEventBus().addListener((RegisterSpecialModelRendererEvent event) -> event.register(blockConfig.getResourceKey().identifier(), RenderItemStackBlockEntityBoxOfEternalClosure.Unbaked.MAP_CODEC));
-        blockConfig.getMod().getModEventBus().addListener((RegisterItemModelsEvent event) -> event.register(ItemModelBoxOfEternalClosure.Unbaked.ID, ItemModelBoxOfEternalClosure.Unbaked.MAP_CODEC));
-        blockConfig.getMod().getModEventBus().addListener((RegisterBlockStateModels event) -> event.registerModel(ModelBoxOfEternalClosureBaked.Unbaked.ID, ModelBoxOfEternalClosureBaked.Unbaked.CODEC));
+        blockConfig.getMod().getConfigHandler().registerToRegistry(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, blockConfig.getResourceKey().identifier(), () -> RenderItemStackBlockEntityBoxOfEternalClosure.Unbaked.MAP_CODEC);
+        blockConfig.getMod().getConfigHandler().registerToRegistry(BuiltInClientRegistries.ITEM_MODEL_TYPE, ItemModelBoxOfEternalClosure.Unbaked.ID, () -> ItemModelBoxOfEternalClosure.Unbaked.MAP_CODEC);
+        blockConfig.getMod().getConfigHandler().registerToRegistry(NeoForgeClientRegistries.BLOCK_STATE_MODEL_TYPE, ModelBoxOfEternalClosureBaked.Unbaked.ID, () -> ModelBoxOfEternalClosureBaked.Unbaked.CODEC);
     }
 }

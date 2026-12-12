@@ -19,7 +19,7 @@ import java.util.List;
  */
 public class BlockEntityBloodInfuserConfig extends BlockEntityConfigCommon<BlockEntityBloodInfuser, IModBase> {
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "Priority list of mod id's when determining tag-based recipe outputs.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "Priority list of mod id's when determining tag-based recipe outputs.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static List<String> recipeTagOutputModPriorities = Lists.newArrayList();
 
     public BlockEntityBloodInfuserConfig() {

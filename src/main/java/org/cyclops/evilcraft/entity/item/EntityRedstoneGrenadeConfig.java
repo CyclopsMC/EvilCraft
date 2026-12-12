@@ -19,7 +19,6 @@ public class EntityRedstoneGrenadeConfig extends EntityConfigCommon<IModBase, En
                 EvilCraft._instance,
             "redstone_grenade",
                 eConfig -> EntityType.Builder.<EntityRedstoneGrenade>of(EntityRedstoneGrenade::new, MobCategory.MISC)
-                        .setShouldReceiveVelocityUpdates(true)
         );
     }
 

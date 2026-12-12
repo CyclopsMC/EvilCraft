@@ -56,11 +56,11 @@ public class ContainerScreenOriginsOfDarkness extends ScreenInfoBook<ContainerOr
 
     @Override
     public void playPageFlipSound(SoundManager soundHandler) {
-        soundHandler.play(SimpleSoundInstance.forUI(RegistryEntries.SOUNDEVENT_EFFECT_PAGE_FLIPSINGLE.get(), 1.0F));
+        soundHandler.play(SimpleSoundInstance.forUI(RegistryEntries.SOUNDEVENT_EFFECT_PAGE_FLIPSINGLE));
     }
 
     @Override
     public void playPagesFlipSound(SoundManager soundHandler) {
-        soundHandler.play(SimpleSoundInstance.forUI(RegistryEntries.SOUNDEVENT_EFFECT_PAGE_FLIPMULTIPLE.get(), 1.0F));
+        soundHandler.play(SimpleSoundInstance.forUI(RegistryEntries.SOUNDEVENT_EFFECT_PAGE_FLIPMULTIPLE));
     }
 }

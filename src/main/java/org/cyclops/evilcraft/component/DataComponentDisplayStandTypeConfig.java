@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.component;
 
-import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.cyclops.cyclopscore.config.extendedconfig.DataComponentConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -13,6 +13,6 @@ public class DataComponentDisplayStandTypeConfig extends DataComponentConfigComm
     public DataComponentDisplayStandTypeConfig() {
             super(EvilCraft._instance, "display_stand_type", builder -> builder
                 .persistent(BlockState.CODEC)
-                .networkSynchronized(ByteBufCodecs.fromCodec(BlockState.CODEC)));
+                .networkSynchronized(Block.BLOCK_STATE_REGISTRY_STREAM_CODEC));
     }
 }

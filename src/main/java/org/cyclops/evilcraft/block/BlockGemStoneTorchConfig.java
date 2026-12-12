@@ -3,7 +3,7 @@ package org.cyclops.evilcraft.block;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.StandingAndWallBlockItem;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.TorchBlock;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
@@ -29,7 +29,7 @@ public class BlockGemStoneTorchConfig extends BlockConfigCommon<IModBase> {
                         .noCollision()
                         .strength(0)
                         .lightLevel((state) -> 14)
-                        .sound(SoundType.WOOD)),
+                        .sound(BlockSoundSets.WOOD)),
                 (eConfig, block) -> new StandingAndWallBlockItem(block, RegistryEntries.BLOCK_GEM_STONE_TORCH_WALL.get(), Direction.DOWN, eConfig.createDefaultItemProperties())
         );
     }

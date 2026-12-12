@@ -1,0 +1,10 @@
+{
+  "values": {
+    "evilcraft:blood": {
+      "temperature": 309
+    },
+    "evilcraft:poison": {
+      "temperature": 290
+    }
+  }
+}

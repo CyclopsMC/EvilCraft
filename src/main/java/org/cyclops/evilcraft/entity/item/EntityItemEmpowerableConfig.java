@@ -19,7 +19,6 @@ public class EntityItemEmpowerableConfig extends EntityConfigCommon<IModBase, En
                 EvilCraft._instance,
                 "item_empowerable",
                 eConfig -> EntityType.Builder.<EntityItemEmpowerable>of(EntityItemEmpowerable::new, MobCategory.MISC)
-                        .setShouldReceiveVelocityUpdates(true)
         );
     }
 

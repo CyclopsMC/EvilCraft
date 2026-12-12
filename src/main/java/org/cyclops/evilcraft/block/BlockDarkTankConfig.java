@@ -3,7 +3,7 @@ package org.cyclops.evilcraft.block;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockClientConfig;
@@ -38,7 +38,7 @@ public class BlockDarkTankConfig extends BlockConfigCommon<ModBaseNeoForge<?>> {
             "dark_tank",
                 (eConfig, properties) -> new BlockDarkTank(properties
                         .strength(0.5F)
-                        .sound(SoundType.GLASS)),
+                        .sound(BlockSoundSets.GLASS)),
                 (eConfig, block) -> new ItemBlockFluidContainer(block, eConfig.createDefaultItemProperties()
                         )
         );

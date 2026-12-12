@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -24,7 +24,7 @@ public class BlockSanguinaryPedestalConfig extends BlockConfigCommon<IModBase> {
                 (eConfig, properties) -> new BlockSanguinaryPedestal(properties
                         .requiresCorrectToolForDrops()
                         .strength(2.5F)
-                        .sound(SoundType.STONE)
+                        .sound(BlockSoundSets.STONE)
                         .noOcclusion(), tier),
                 (eConfig, block) -> new ItemBlockFluidContainer(block, eConfig.createDefaultItemProperties())
         );

@@ -2,7 +2,6 @@ package org.cyclops.evilcraft.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -215,12 +214,12 @@ public class BlockEntityPurifier extends BlockEntityTankInventory {
         }
 
         this.rot += f2 * 0.4F;
-        this.open = Mth.clamp(this.open, 0.0F, 1.0F);
+        this.open = Math.clamp(this.open, 0.0F, 1.0F);
         ++this.time;
         this.oFlip = this.flip;
         float f = (this.flipT - this.flip) * 0.4F;
         float f3 = 0.2F;
-        f = Mth.clamp(f, -0.2F, 0.2F);
+        f = Math.clamp(f, -0.2F, 0.2F);
         this.flipA += (f - this.flipA) * 0.9F;
         this.flip += this.flipA;
     }

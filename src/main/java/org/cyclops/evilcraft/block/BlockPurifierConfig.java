@@ -3,7 +3,7 @@ package org.cyclops.evilcraft.block;
 import com.google.common.collect.Lists;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -50,7 +50,7 @@ public class BlockPurifierConfig extends BlockConfigCommon<IModBase> {
                 (eConfig, properties) -> new BlockPurifier(properties
                         .requiresCorrectToolForDrops()
                         .strength(2.5F)
-                        .sound(SoundType.STONE)),
+                        .sound(BlockSoundSets.STONE)),
                 (eConfig, block) -> new ItemBlockFluidContainer(block, eConfig.createDefaultItemProperties())
         );
     }

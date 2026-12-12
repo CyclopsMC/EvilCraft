@@ -164,7 +164,7 @@ public class ItemPrimedPendant extends ItemBloodContainer {
         if (!world.isClientSide()) {
             MenuProvider containerProvider = this.getContainer(world, player, itemLocation);
             if (containerProvider != null) {
-                player.openMenu(containerProvider, (packetBuffer) -> {
+                IModHelpers.get().getMinecraftHelpers().openMenu(player, containerProvider, (packetBuffer) -> {
                     this.writeExtraGuiData(packetBuffer, world, player, itemLocation);
                 });
                 Stat<Identifier> openStat = this.getOpenStat();

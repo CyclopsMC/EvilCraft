@@ -483,6 +483,7 @@ public class EvilCraft extends ModBaseNeoForge<EvilCraft> {
                 GameTestsSanguinaryEnvironmentalAccumulator.class,
                 GameTestsSpiritFurnace.class,
                 GameTestsSpiritReanimator.class,
+                GameTestsUndeadWood.class,
                 GameTestsVengeanceSpirits.class,
                 GameTestsWerewolfVillager.class,
         };

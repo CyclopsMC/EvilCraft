@@ -49,7 +49,7 @@ public class RenderBlockEntityEntangledChalice implements BlockEntityRenderer<Bl
             FluidStack fluid = renderState.fluid;
             IModHelpersNeoForge.get().getRenderHelpers().renderFluidContext(renderState.fluid, poseStack, () -> {
                 float height = Math.min(0.95F, ((float) fluid.getAmount() / (float) renderState.capacity)) * 0.1875F + 0.8125F;
-                int brightness = Math.max(renderState.lightCoords, fluid.getFluid().getFluidType().getLightLevel(fluid));
+                int brightness = Math.max(renderState.lightCoords, fluid.getFluid().getLightEmission());
                 int l2 = brightness >> 0x10 & 0xFFFF;
                 int i3 = brightness & 0xFFFF;
 

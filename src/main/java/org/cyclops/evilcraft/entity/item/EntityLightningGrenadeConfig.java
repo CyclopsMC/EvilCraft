@@ -19,7 +19,6 @@ public class EntityLightningGrenadeConfig extends EntityConfigCommon<IModBase, E
                 EvilCraft._instance,
             "lightning_grenade",
                 eConfig -> EntityType.Builder.<EntityLightningGrenade>of(EntityLightningGrenade::new, MobCategory.MISC)
-                        .setShouldReceiveVelocityUpdates(true)
         );
     }
 

@@ -19,7 +19,6 @@ public class EntityWeatherContainerConfig extends EntityConfigCommon<IModBase, E
                 EvilCraft._instance,
             "weather_container",
                 eConfig -> EntityType.Builder.<EntityWeatherContainer>of(EntityWeatherContainer::new, MobCategory.MISC)
-                        .setShouldReceiveVelocityUpdates(true)
         );
     }
 

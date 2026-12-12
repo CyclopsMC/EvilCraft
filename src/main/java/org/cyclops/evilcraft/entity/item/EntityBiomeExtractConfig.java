@@ -20,7 +20,6 @@ public class EntityBiomeExtractConfig extends EntityConfigCommon<IModBase, Entit
             "biome_extract",
                 eConfig -> EntityType.Builder.<EntityBiomeExtract>of(EntityBiomeExtract::new, MobCategory.MISC)
                         .sized(0.6F, 1.8F)
-                        .setShouldReceiveVelocityUpdates(true)
         );
     }
 

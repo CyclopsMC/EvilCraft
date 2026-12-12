@@ -3,7 +3,7 @@ package org.cyclops.evilcraft.block;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.WallTorchBlock;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -27,7 +27,7 @@ public class BlockGemStoneTorchWallConfig extends BlockConfigCommon<IModBase> {
                         .noCollision()
                         .strength(0)
                         .lightLevel((state) -> 14)
-                        .sound(SoundType.WOOD)),
+                        .sound(BlockSoundSets.WOOD)),
                 null
         );
     }

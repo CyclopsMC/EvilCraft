@@ -34,7 +34,9 @@ public class ContainerScreenPrimedPendant extends ContainerScreenExtended<Contai
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int x = guiGraphics.mouseX();
+        int y = guiGraphics.mouseY();
         // super.drawGuiContainerForegroundLayer(matrixStack, x, y);
         ItemStack itemStack = container.getItemStack(getMinecraft().player);
         guiGraphics.text(this.font, itemStack.getHoverName(), 28, 6, 4210752, false);

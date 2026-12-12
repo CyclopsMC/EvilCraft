@@ -54,8 +54,9 @@ public class SanguinaryPedestalBlockReplacePacket extends PacketCodec<Sanguinary
 
     @Override
     public void actionClient(Level world, Player player) {
-        world.playLocalSound(x, y, z, RegistryEntries.BLOCK_BLOOD_STAIN.get().defaultBlockState().getSoundType().getBreakSound(), SoundSource.BLOCKS, 0.1F + world.getRandom().nextFloat() * 0.5F,
-                0.9F + world.getRandom().nextFloat() * 0.1F, false);
+        RegistryEntries.BLOCK_BLOOD_STAIN.get().defaultBlockState().getSounds(world, BlockPos.containing(x, y, z), player).breakSound()
+                .ifPresent(sound -> world.playLocalSound(x, y, z, sound.value(), SoundSource.BLOCKS, 0.1F + world.getRandom().nextFloat() * 0.5F,
+                        0.9F + world.getRandom().nextFloat() * 0.1F, false));
         ParticleHelpers.spawnBloodSplashParticles(world, new BlockPos((int) x, (int) y + 1, (int) z), 3 + world.getRandom().nextInt(2), 1 + world.getRandom().nextInt(2));
     }
 

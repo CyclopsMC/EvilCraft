@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.StairBlock;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -21,7 +21,7 @@ public class BlockReinforcedUndeadPlankStairsConfig extends BlockConfigCommon<IM
                 (eConfig, properties) -> new StairBlock(RegistryEntries.BLOCK_REINFORCED_UNDEAD_PLANKS.get().defaultBlockState(),
                         properties
                                 .strength(1.5F)
-                                .sound(SoundType.WOOD)
+                                .sound(BlockSoundSets.WOOD)
                                 .isValidSpawn((state, level, pos, type) -> false)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );

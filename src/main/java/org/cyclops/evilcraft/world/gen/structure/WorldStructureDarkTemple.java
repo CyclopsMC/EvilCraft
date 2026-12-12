@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.LevelAccessor;
@@ -57,7 +56,7 @@ public class WorldStructureDarkTemple extends Structure {
     }
 
     private void generatePieces(StructurePiecesBuilder builder, Structure.GenerationContext context) {
-         int y = 9 + Mth.clamp(
+         int y = 9 + Math.clamp(
                  context.chunkGenerator().getFirstFreeHeight(context.chunkPos().getMiddleBlockX(), context.chunkPos().getMiddleBlockZ(), Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()),
                  this.minHeight,
                  this.maxHeight

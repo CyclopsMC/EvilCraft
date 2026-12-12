@@ -4,6 +4,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import org.cyclops.cyclopscore.inventory.slot.SlotFluidContainer;
 import org.cyclops.evilcraft.RegistryEntries;
 import org.cyclops.evilcraft.block.BlockSpiritFurnace;
@@ -87,7 +88,7 @@ public class ContainerSpiritFurnace extends ContainerTileWorking<BlockEntitySpir
 
         // Adding inventory
         addSlot(new SlotFluidContainer(inventory, BlockEntitySpiritFurnace.SLOT_CONTAINER,
-                SLOT_CONTAINER_X, SLOT_CONTAINER_Y,
+                SLOT_CONTAINER_X, SLOT_CONTAINER_Y, Slot.Section.INPUT,
                 RegistryEntries.FLUID_BLOOD.get())); // Container emptier
         addSlot(new SlotWorking<>(BlockEntitySpiritFurnace.SLOT_BOX, SLOT_BOX_X, SLOT_BOX_Y, this, playerInventory.player.level())); // Box slot
 

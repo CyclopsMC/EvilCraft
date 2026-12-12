@@ -41,6 +41,7 @@ public class GameTestsVengeanceSpirits {
         // Let player use vengeance focus
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS.north())));
+        player.setYRot(0F);
         player.setXRot(25F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistryEntries.ITEM_VENGEANCE_FOCUS));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -67,6 +68,7 @@ public class GameTestsVengeanceSpirits {
         // Let player use vengeance focus
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS.north())));
+        player.setYRot(0F);
         player.setXRot(25F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistryEntries.ITEM_VENGEANCE_FOCUS));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -120,6 +122,7 @@ public class GameTestsVengeanceSpirits {
         // Let player use piercing vengeance focus
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)));
+        player.setYRot(0F);
         player.setXRot(15F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistryEntries.ITEM_PIERCING_VENGEANCE_FOCUS));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -162,6 +165,7 @@ public class GameTestsVengeanceSpirits {
         // Shoot horizontally from eye height, which is above the dummy 1x1 hitbox
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS.above())));
+        player.setYRot(0F);
         player.setXRot(0F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistryEntries.ITEM_PIERCING_VENGEANCE_FOCUS));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -214,6 +218,7 @@ public class GameTestsVengeanceSpirits {
         // Let player kill zombie
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)));
+        player.setYRot(0F);
         player.setXRot(1F);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
         helper.onEachTick(() -> player.attack(zombie));
@@ -277,7 +282,7 @@ public class GameTestsVengeanceSpirits {
             helper.assertEntityPresent(RegistryEntries.ENTITY_VENGEANCE_SPIRIT.get());
 
             // Breaking the box must drop an empty box
-            List<ItemStack> drops = Block.getDrops(helper.getBlockState(POS.above()), helper.getLevel(), helper.absolutePos(POS.above()), box);
+            List<ItemStack> drops = Block.getDrops(helper.getBlockState(POS.above()), helper.getLevel(), helper.absolutePos(POS.above()), box, null, ItemStack.EMPTY);
             helper.assertValueEqual(drops.size(), 1, "Invalid number of drops");
             helper.assertTrue(ItemStack.isSameItemSameComponents(drops.get(0), new ItemStack(RegistryEntries.ITEM_BOX_OF_ETERNAL_CLOSURE)), "Dropped box is not empty: " + drops.get(0).getComponentsPatch());
         });

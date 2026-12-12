@@ -2,7 +2,7 @@ package org.cyclops.evilcraft.block;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.PushReaction;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -26,7 +26,7 @@ public class BlockInvisibleRedstoneConfig extends BlockConfigCommon<IModBase> {
                         .pushReaction(PushReaction.IMMOVEABLE)
                         .air()
                         .strength(5.0F, 10.0F)
-                        .sound(SoundType.METAL)),
+                        .sound(BlockSoundSets.METAL)),
                 (eConfig, block) -> new BlockItem(block, eConfig.createDefaultItemProperties())
         );
     }

@@ -4,6 +4,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import org.cyclops.cyclopscore.inventory.slot.SlotRemoveOnly;
 import org.cyclops.evilcraft.RegistryEntries;
 import org.cyclops.evilcraft.block.BlockSanguinaryEnvironmentalAccumulator;
@@ -64,7 +65,7 @@ public class ContainerSanguinaryEnvironmentalAccumulator extends ContainerTileWo
 
         // Adding inventory
         addSlot(new SlotWorking<>(BlockEntitySanguinaryEnvironmentalAccumulator.SLOT_ACCUMULATE, SLOT_ACCUMULATE_X, SLOT_ACCUMULATE_Y, this, playerInventory.player.level())); // Accumulate slot
-        addSlot(new SlotRemoveOnly(inventory, BlockEntitySanguinaryEnvironmentalAccumulator.SLOT_ACCUMULATE_RESULT, SLOT_ACCUMULATE_RESULT_X, SLOT_ACCUMULATE_RESULT_Y)); // Accumulate result slot
+        addSlot(new SlotRemoveOnly(inventory, BlockEntitySanguinaryEnvironmentalAccumulator.SLOT_ACCUMULATE_RESULT, SLOT_ACCUMULATE_RESULT_X, SLOT_ACCUMULATE_RESULT_Y, Slot.Section.RESULT)); // Accumulate result slot
 
         this.addUpgradeInventory(UPGRADE_INVENTORY_OFFSET_X, UPGRADE_INVENTORY_OFFSET_Y, BlockEntitySanguinaryEnvironmentalAccumulator.SLOTS);
 

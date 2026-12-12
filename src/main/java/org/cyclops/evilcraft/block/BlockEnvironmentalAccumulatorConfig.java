@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
@@ -28,7 +28,7 @@ public class BlockEnvironmentalAccumulatorConfig extends BlockConfigCommon<IModB
                 "environmental_accumulator",
                 (eConfig, properties) -> new BlockEnvironmentalAccumulator(properties
                         .strength(50.0F, 6000000.0F)
-                        .sound(SoundType.METAL)),
+                        .sound(BlockSoundSets.METAL)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }

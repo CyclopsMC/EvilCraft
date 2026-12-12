@@ -4,6 +4,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import org.cyclops.cyclopscore.helper.EntityHelpers;
@@ -69,9 +70,9 @@ public class ContainerBloodInfuser extends ContainerTileWorking<BlockEntityBlood
                 BlockEntityBloodInfuser.TICKERS, BlockEntityBloodInfuser.INVENTORY_SIZE_UPGRADES);
 
         // Adding inventory
-        addSlot(new SlotFluidContainer(inventory, BlockEntityBloodInfuser.SLOT_CONTAINER, SLOT_CONTAINER_X, SLOT_CONTAINER_Y, RegistryEntries.FLUID_BLOOD.get())); // Container emptier
+        addSlot(new SlotFluidContainer(inventory, BlockEntityBloodInfuser.SLOT_CONTAINER, SLOT_CONTAINER_X, SLOT_CONTAINER_Y, Slot.Section.INPUT, RegistryEntries.FLUID_BLOOD.get())); // Container emptier
         addSlot(new SlotWorking<>(BlockEntityBloodInfuser.SLOT_INFUSE, SLOT_INFUSE_X, SLOT_INFUSE_Y, this, playerInventory.player.level())); // Infuse slot
-        addSlot(new SlotRemoveOnly(inventory, BlockEntityBloodInfuser.SLOT_INFUSE_RESULT, SLOT_INFUSE_RESULT_X, SLOT_INFUSE_RESULT_Y) {
+        addSlot(new SlotRemoveOnly(inventory, BlockEntityBloodInfuser.SLOT_INFUSE_RESULT, SLOT_INFUSE_RESULT_X, SLOT_INFUSE_RESULT_Y, Slot.Section.RESULT) {
             @Override
             public void onTake(Player thePlayer, ItemStack stack) {
                 tileSupplier.ifPresent(tile -> {

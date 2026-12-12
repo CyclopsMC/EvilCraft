@@ -1,7 +1,7 @@
 package org.cyclops.evilcraft.block;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.evilcraft.EvilCraft;
@@ -20,7 +20,7 @@ public class BlockDarkPowerGemConfig extends BlockConfigCommon<IModBase> {
                 (eConfig, properties) -> new Block(properties
                         .requiresCorrectToolForDrops()
                         .strength(5.0F)
-                        .sound(SoundType.METAL)),
+                        .sound(BlockSoundSets.METAL)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }

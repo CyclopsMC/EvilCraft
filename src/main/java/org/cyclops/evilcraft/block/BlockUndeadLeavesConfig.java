@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockClientConfig;
@@ -24,7 +24,7 @@ public class BlockUndeadLeavesConfig extends BlockConfigCommon<EvilCraft> {
                 (eConfig, properties) -> new BlockUndeadLeaves(properties
                         .replaceable()
                         .strength(0.5F)
-                        .sound(SoundType.GRAVEL)
+                        .sound(BlockSoundSets.GRAVEL)
                         .noOcclusion()),
                 getDefaultItemConstructor(EvilCraft._instance, properties -> properties
                         .compostable(ContextIntProviders.COMPOSTABLE_LOW))
