@@ -99,7 +99,6 @@ public class RecipeFluidContainerCombination extends CustomRecipe {
         }
 
         // Set capacity and fill fluid into output.
-        // Nest, as recipes may be assembled while a transaction is open.
         try (var tx = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
             fluidHandlerOutput.setTankCapacity(0, totalCapacity, tx);
             if(commonFluid != null) {

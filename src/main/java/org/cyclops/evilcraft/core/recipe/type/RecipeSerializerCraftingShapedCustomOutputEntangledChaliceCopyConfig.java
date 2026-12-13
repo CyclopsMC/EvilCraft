@@ -23,7 +23,6 @@ public class RecipeSerializerCraftingShapedCustomOutputEntangledChaliceCopyConfi
                 eConfig -> new RecipeCraftingShapedCustomOutput.Serializer(() -> new ItemStackTemplate(RegistryEntries.ITEM_ENTANGLED_CHALICE.get(), 2), (inventory, staticOutput) -> {
                     ItemAccess newStack = ItemAccess.forStack(staticOutput.copy());
                     String tankID = ((ItemEntangledChalice.FluidHandler) inventory.getItem(4).getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(inventory.getItem(4)))).getTankID();
-                    // Nest, as recipes may be assembled while a transaction is open.
                     try (var tx = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
                         ((ItemEntangledChalice.FluidHandler) newStack.getCapability(Capabilities.Fluid.ITEM)).setTankID(tankID, tx);
                         tx.commit();
