@@ -117,7 +117,7 @@ public class RecipeBloodExtractorCombination extends CustomRecipe {
         // Set capacity and fill fluid into output.
         ItemAccess outputItemAccess = ItemAccess.forStack(output);
         IFluidHandlerCapacity fluidHandlerOutput = IModHelpersNeoForge.get().getFluidHelpers().getFluidHandlerItemCapacity(outputItemAccess).orElse(null);
-        try (var tx = Transaction.openRoot()) {
+        try (var tx = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
             fluidHandlerOutput.setTankCapacity(0, totalCapacity, tx);
             fluidHandlerOutput.insert(FluidResource.of(RegistryEntries.FLUID_BLOOD), totalContent, tx);
             tx.commit();
