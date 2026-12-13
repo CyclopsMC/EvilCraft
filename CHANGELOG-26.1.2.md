@@ -1,8 +1,15 @@
 # Changelog for Minecraft 26.1.2
 All notable changes to this project will be documented in this file.
 
+<a name="26.1.2-1.2.114"></a>
+## [26.1.2-1.2.114](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.113...26.1.2-1.2.114) - 2026-12-13 14:11:06
+
+
+### Fixed
+* Fix crash when crafting recipes inside a transaction (#1317)
+
 <a name="26.1.2-1.2.113"></a>
-## [26.1.2-1.2.113](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.112...26.1.2-1.2.113) - 2026-11-23 17:18:43
+## [26.1.2-1.2.113](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.112...26.1.2-1.2.113) - 2026-11-23 17:18:43 +0100
 
 
 ### Fixed
