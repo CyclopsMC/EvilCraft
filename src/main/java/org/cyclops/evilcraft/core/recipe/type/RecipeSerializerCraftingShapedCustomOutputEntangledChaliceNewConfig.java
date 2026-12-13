@@ -26,7 +26,8 @@ public class RecipeSerializerCraftingShapedCustomOutputEntangledChaliceNewConfig
                     ItemAccess newStack = ItemAccess.forStack(new ItemStack(RegistryEntries.ITEM_ENTANGLED_CHALICE));
                     ItemEntangledChalice.FluidHandler fluidHandler = (ItemEntangledChalice.FluidHandler) newStack.getCapability(Capabilities.Fluid.ITEM);
                     if (!IModHelpers.get().getMinecraftHelpers().isClientSideThread()) {
-                        try (var tx = Transaction.openRoot()) {
+                        // Nest, as recipes may be assembled while a transaction is open.
+                        try (var tx = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
                             fluidHandler.setNextTankID(tx);
                             tx.commit();
                         }
