@@ -103,6 +103,9 @@ public class BlockEntityBloodStain extends CyclopsBlockEntity {
 
         @Override
         public int extract(int tank, FluidResource resource, int amount, TransactionContext transaction) {
+            if (!resource.equals(getResource(tank))) {
+                return 0;
+            }
             this.journal.updateSnapshots(transaction);
             amount = Math.min(tile.getAmount(), amount);
             tile.addAmount(-amount, false);
