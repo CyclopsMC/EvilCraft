@@ -2,14 +2,20 @@ package org.cyclops.evilcraft.gametest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.cyclops.cyclopscore.gametest.GameTest;
 import org.cyclops.evilcraft.Reference;
 import org.cyclops.evilcraft.RegistryEntries;
@@ -222,6 +228,23 @@ public class GameTestsBlockEternalWater {
             helper.assertBlockPresent(RegistryEntries.BLOCK_ETERNAL_WATER.get(), POS);
             helper.assertFalse(eternalWater.isEnabled(), "Eternal water block should remain disabled");
         });
+    }
+
+    @GameTest(template = TEMPLATE_EMPTY, timeoutTicks = 100)
+    public void testBlockEternalWaterExtractOnlyWater(GameTestHelper helper) {
+        helper.setBlock(POS, RegistryEntries.BLOCK_ETERNAL_WATER.get());
+        ResourceHandler<FluidResource> handler = helper.getLevel()
+                .getCapability(Capabilities.Fluid.BLOCK, helper.absolutePos(POS), Direction.UP);
+        FluidResource water = FluidResource.of(Fluids.WATER);
+        FluidResource namedWater = water.with(DataComponents.CUSTOM_NAME, Component.literal("Named water"));
+
+        try (var tx = Transaction.openRoot()) {
+            helper.assertValueEqual(handler.extract(0, water, 1000, tx), 1000, "Extracted water");
+            helper.assertValueEqual(handler.extract(0, FluidResource.of(Fluids.LAVA), 1000, tx), 0, "Extracted lava");
+            helper.assertValueEqual(handler.extract(0, namedWater, 1000, tx), 0, "Extracted water with components");
+        }
+
+        helper.succeed();
     }
 
 }
