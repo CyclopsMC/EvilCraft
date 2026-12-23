@@ -65,7 +65,7 @@ public class ItemCreativeBloodDropConfig extends ItemConfigCommon<IModBase> {
 
             @Override
             public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
-                return amount;
+                return resource.equals(getResource(index)) ? amount : 0;
             }
 
             @Override
