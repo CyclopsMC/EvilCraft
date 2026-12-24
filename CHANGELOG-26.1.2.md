@@ -1,8 +1,15 @@
 # Changelog for Minecraft 26.1.2
 All notable changes to this project will be documented in this file.
 
+<a name="26.1.2-1.2.115"></a>
+## [26.1.2-1.2.115](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.114...26.1.2-1.2.115) - 2026-12-24 09:53:06
+
+
+### Fixed
+* Fix fluid handlers providing any fluid (#1325), Closes #1324
+
 <a name="26.1.2-1.2.114"></a>
-## [26.1.2-1.2.114](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.113...26.1.2-1.2.114) - 2026-12-13 14:11:06
+## [26.1.2-1.2.114](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.113...26.1.2-1.2.114) - 2026-12-13 14:11:06 +0100
 
 
 ### Fixed
