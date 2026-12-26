@@ -20,6 +20,14 @@ public class ContainerScreenOriginsOfDarkness extends ScreenInfoBook<ContainerOr
     public static final int X_OFFSET_OUTER = 20;
     public static final int X_OFFSET_INNER = 7;
 
+    private static final int TEXTURE_PAGE_WIDTH = 142;
+    private static final int TEXTURE_PAGE_HEIGHT = 180;
+    private static final int MAX_PAGE_WIDTH = 220;
+    private static final int MAX_HEIGHT = 252;
+    private static final int MARGIN = 4;
+    private static final int FOOTER_HEIGHT = 26;
+    private static final int COLOR_SECONDARY = 0xFF8C7F76;
+
     public ContainerScreenOriginsOfDarkness(ContainerOriginsOfDarkness container, Inventory playerInventory, Component title) {
         super(container, playerInventory, title, OriginsOfDarknessBook.getInstance());
     }
@@ -31,17 +39,70 @@ public class ContainerScreenOriginsOfDarkness extends ScreenInfoBook<ContainerOr
 
     @Override
     protected int getGuiWidth() {
-        return 283;
+        return getPageWidth() * 2 - 1;
     }
 
     @Override
     protected int getGuiHeight() {
-        return 180;
+        return Math.clamp(this.height - 16, TEXTURE_PAGE_HEIGHT, MAX_HEIGHT);
     }
 
     @Override
     protected int getPageWidth() {
-        return 142;
+        return Math.clamp(this.width / 2 - MARGIN, TEXTURE_PAGE_WIDTH, MAX_PAGE_WIDTH);
+    }
+
+    @Override
+    protected int getTexturePageWidth() {
+        return TEXTURE_PAGE_WIDTH;
+    }
+
+    @Override
+    protected int getTexturePageHeight() {
+        return TEXTURE_PAGE_HEIGHT;
+    }
+
+    @Override
+    protected int[] getPageTextureInsets() {
+        // The parchment between these edges is flat enough to be repeated
+        return new int[]{60, 81, 44, 88};
+    }
+
+    @Override
+    protected int getPageYOffset() {
+        return 26;
+    }
+
+    @Override
+    protected int getMaxLines(int lineHeight) {
+        return (getGuiHeight() - getPageYOffset() - FOOTER_HEIGHT) / lineHeight;
+    }
+
+    @Override
+    protected int getLinkOffsetY() {
+        return 0;
+    }
+
+    @Override
+    protected int getPrevNextOffsetX() {
+        // Keeps the buttons clear of the buttons that JEI places in the corners of the window
+        return -4;
+    }
+
+    @Override
+    protected boolean hasBreadcrumbs() {
+        return true;
+    }
+
+    @Override
+    protected int getBreadcrumbOffsetY() {
+        // Below the button that opens the web page
+        return 12;
+    }
+
+    @Override
+    protected int getSecondaryTextColor() {
+        return COLOR_SECONDARY;
     }
 
     @Override
