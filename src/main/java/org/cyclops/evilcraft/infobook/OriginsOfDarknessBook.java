@@ -71,8 +71,14 @@ public class OriginsOfDarknessBook extends InfoBook {
 
     @Override
     public int getLinkColor() {
-        // Differs from the dark blue of terms that are no links
-        return 0x6A1B9A;
+        // The dark blue of terms
+        return 0x0000AA;
+    }
+
+    @Override
+    public boolean isLinkUnderlined() {
+        // Tells links apart from terms that are no links
+        return true;
     }
 
     public static synchronized OriginsOfDarknessBook getInstance() {

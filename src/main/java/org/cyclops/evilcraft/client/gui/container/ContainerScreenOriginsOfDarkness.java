@@ -1,10 +1,12 @@
 package org.cyclops.evilcraft.client.gui.container;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import org.cyclops.cyclopscore.infobook.InfoSection;
 import org.cyclops.cyclopscore.infobook.ScreenInfoBook;
 import org.cyclops.evilcraft.Reference;
 import org.cyclops.evilcraft.RegistryEntries;
@@ -26,6 +28,7 @@ public class ContainerScreenOriginsOfDarkness extends ScreenInfoBook<ContainerOr
     private static final int MAX_HEIGHT = 252;
     private static final int MARGIN = 4;
     private static final int FOOTER_HEIGHT = 26;
+    private static final int FOOTNOTE_MARGIN = 28;
     private static final int COLOR_SECONDARY = 0xFF8C7F76;
 
     public ContainerScreenOriginsOfDarkness(ContainerOriginsOfDarkness container, Inventory playerInventory, Component title) {
@@ -113,6 +116,12 @@ public class ContainerScreenOriginsOfDarkness extends ScreenInfoBook<ContainerOr
     @Override
     protected int getFootnoteOffsetY() {
         return -16;
+    }
+
+    @Override
+    public void drawPageFootnote(GuiGraphics guiGraphics, InfoSection section, int x, int y, int width, int page) {
+        // Leaves room for the buttons to the previous and next page
+        super.drawPageFootnote(guiGraphics, section, x + FOOTNOTE_MARGIN, y, width - 2 * FOOTNOTE_MARGIN, page);
     }
 
     @Override
