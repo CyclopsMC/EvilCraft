@@ -1,8 +1,15 @@
 # Changelog for Minecraft 1.21.1
 All notable changes to this project will be documented in this file.
 
+<a name="1.21.1-1.2.104"></a>
+## [1.21.1-1.2.104](https://github.com/CyclopsMC/EvilCraft/compare/1.21.1-1.2.103...1.21.1-1.2.104) - 2026-12-26 14:47:36
+
+
+### Changed
+* Make info book larger for bigger screens (#1326)
+
 <a name="1.21.1-1.2.103"></a>
-## [1.21.1-1.2.103](https://github.com/CyclopsMC/EvilCraft/compare/1.21.1-1.2.102...1.21.1-1.2.103) - 2026-11-23 17:16:43
+## [1.21.1-1.2.103](https://github.com/CyclopsMC/EvilCraft/compare/1.21.1-1.2.102...1.21.1-1.2.103) - 2026-11-23 17:16:43 +0100
 
 
 ### Fixed
