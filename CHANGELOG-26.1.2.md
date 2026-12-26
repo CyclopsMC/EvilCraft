@@ -1,8 +1,15 @@
 # Changelog for Minecraft 26.1.2
 All notable changes to this project will be documented in this file.
 
+<a name="26.1.2-1.2.116"></a>
+## [26.1.2-1.2.116](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.115...26.1.2-1.2.116) - 2026-12-26 15:07:20
+
+
+### Changed
+* Make info book larger for bigger screens (#1326)
+
 <a name="26.1.2-1.2.115"></a>
-## [26.1.2-1.2.115](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.114...26.1.2-1.2.115) - 2026-12-24 09:53:06
+## [26.1.2-1.2.115](https://github.com/CyclopsMC/EvilCraft/compare/26.1.2-1.2.114...26.1.2-1.2.115) - 2026-12-24 09:53:06 +0100
 
 
 ### Fixed

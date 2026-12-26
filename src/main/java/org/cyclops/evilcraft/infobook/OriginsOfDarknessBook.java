@@ -1,6 +1,7 @@
 package org.cyclops.evilcraft.infobook;
 
 import com.google.common.collect.Maps;
+import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.ItemStack;
 import org.cyclops.cyclopscore.infobook.IInfoBook;
 import org.cyclops.cyclopscore.infobook.InfoBook;
@@ -55,6 +56,29 @@ public class OriginsOfDarknessBook extends InfoBook {
 
     private OriginsOfDarknessBook() {
         super(EvilCraft._instance, 2, Reference.BOOK_URL);
+    }
+
+    @Override
+    public boolean isFlowLayout() {
+        return true;
+    }
+
+    @Override
+    public ChatFormatting getTermFormatting() {
+        // Items and blocks are written in dark blue
+        return ChatFormatting.DARK_BLUE;
+    }
+
+    @Override
+    public int getLinkColor() {
+        // The dark blue of terms
+        return 0x0000AA;
+    }
+
+    @Override
+    public boolean isLinkUnderlined() {
+        // Tells links apart from terms that are no links
+        return true;
     }
 
     public static synchronized OriginsOfDarknessBook getInstance() {
