@@ -1,6 +1,6 @@
 package org.cyclops.evilcraft.client.gui.container;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
@@ -119,7 +119,7 @@ public class ContainerScreenOriginsOfDarkness extends ScreenInfoBook<ContainerOr
     }
 
     @Override
-    public void drawPageFootnote(GuiGraphics guiGraphics, InfoSection section, int x, int y, int width, int page) {
+    public void drawPageFootnote(GuiGraphicsExtractor guiGraphics, InfoSection section, int x, int y, int width, int page) {
         // Leaves room for the buttons to the previous and next page
         super.drawPageFootnote(guiGraphics, section, x + FOOTNOTE_MARGIN, y, width - 2 * FOOTNOTE_MARGIN, page);
     }
