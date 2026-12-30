@@ -1,6 +1,7 @@
 package org.cyclops.evilcraft.block;
 
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfig;
 import org.cyclops.evilcraft.EvilCraft;
@@ -19,7 +20,11 @@ public class BlockObscuredGlassConfig extends BlockConfig {
                 eConfig -> new BlockObscuredGlass(Block.Properties.of()
                         .strength(0.5F)
                         .sound(SoundType.GLASS)
-                        .noOcclusion()),
+                        .noOcclusion()
+                        .isValidSpawn(Blocks::never)
+                        .isRedstoneConductor((blockState, world, pos) -> false)
+                        .isSuffocating((blockState, world, pos) -> false)
+                        .isViewBlocking((blockState, world, pos) -> false)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }
