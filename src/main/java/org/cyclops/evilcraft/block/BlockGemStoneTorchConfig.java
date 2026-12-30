@@ -7,6 +7,7 @@ import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TorchBlock;
+import net.minecraft.world.level.material.PushReaction;
 import org.cyclops.cyclopscore.config.ConfigurableProperty;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfig;
 import org.cyclops.evilcraft.EvilCraft;
@@ -30,7 +31,8 @@ public class BlockGemStoneTorchConfig extends BlockConfig {
                         .noCollission()
                         .strength(0)
                         .lightLevel((state) -> 14)
-                        .sound(SoundType.WOOD)),
+                        .sound(SoundType.WOOD)
+                        .pushReaction(PushReaction.DESTROY)),
                 (eConfig, block) -> {
                     Item.Properties itemProperties = new Item.Properties();
                     return new StandingAndWallBlockItem(block, RegistryEntries.BLOCK_GEM_STONE_TORCH_WALL.get(), itemProperties, Direction.DOWN);

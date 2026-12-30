@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -30,7 +31,9 @@ public class BlockUndeadWoodStrippedConfig extends BlockConfig {
                 eConfig -> new RotatedPillarBlock(Block.Properties.of()
                         .mapColor(MapColor.TERRACOTTA_ORANGE)
                         .strength(2.0F, 3.0F)
-                        .sound(SoundType.WOOD)) {
+                        .sound(SoundType.WOOD)
+                        .instrument(NoteBlockInstrument.BASS)
+                        .ignitedByLava()) {
                     @Override
                     public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
                         return 5;

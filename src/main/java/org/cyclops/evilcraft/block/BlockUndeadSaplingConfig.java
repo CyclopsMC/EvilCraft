@@ -8,6 +8,8 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfig;
 import org.cyclops.evilcraft.EvilCraft;
 import org.cyclops.evilcraft.Reference;
@@ -38,7 +40,9 @@ public class BlockUndeadSaplingConfig extends BlockConfig {
                         .noCollission()
                         .randomTicks()
                         .strength(0)
-                        .sound(SoundType.GRASS)),
+                        .sound(SoundType.GRASS)
+                        .mapColor(MapColor.PLANT)
+                        .pushReaction(PushReaction.DESTROY)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }

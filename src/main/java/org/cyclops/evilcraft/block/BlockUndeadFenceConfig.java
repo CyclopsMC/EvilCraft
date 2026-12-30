@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfig;
 import org.cyclops.evilcraft.EvilCraft;
@@ -25,7 +26,10 @@ public class BlockUndeadFenceConfig extends BlockConfig {
                 eConfig -> new FenceBlock(BlockBehaviour.Properties.of()
                         .mapColor(MapColor.TERRACOTTA_ORANGE)
                         .strength(2.0F, 3.0F)
-                        .sound(SoundType.WOOD)) {
+                        .sound(SoundType.WOOD)
+                        .forceSolidOn()
+                        .instrument(NoteBlockInstrument.BASS)
+                        .ignitedByLava()) {
                     @Override
                     public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
                         return 5;
