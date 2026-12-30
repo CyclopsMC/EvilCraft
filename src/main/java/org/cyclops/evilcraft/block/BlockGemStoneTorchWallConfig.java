@@ -6,6 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.material.PushReaction;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfig;
 import org.cyclops.evilcraft.EvilCraft;
 
@@ -27,7 +28,8 @@ public class BlockGemStoneTorchWallConfig extends BlockConfig {
                         .noCollission()
                         .strength(0)
                         .lightLevel((state) -> 14)
-                        .sound(SoundType.WOOD)),
+                        .sound(SoundType.WOOD)
+                        .pushReaction(PushReaction.DESTROY)),
                 null
         );
     }

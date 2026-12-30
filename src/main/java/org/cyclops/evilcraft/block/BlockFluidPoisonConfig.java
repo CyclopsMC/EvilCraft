@@ -5,6 +5,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfig;
 import org.cyclops.evilcraft.EvilCraft;
 
@@ -26,7 +28,10 @@ public class BlockFluidPoisonConfig extends BlockConfig {
                         .liquid()
                         .noCollission()
                         .strength(100.0F)
-                        .randomTicks()),
+                        .randomTicks()
+                        .mapColor(MapColor.COLOR_GREEN)
+                        .replaceable()
+                        .pushReaction(PushReaction.DESTROY)),
                 (eConfig, block) -> new BlockItem(block, new Item.Properties())
         );
     }

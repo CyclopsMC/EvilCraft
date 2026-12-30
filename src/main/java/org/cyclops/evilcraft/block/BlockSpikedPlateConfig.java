@@ -2,6 +2,7 @@ package org.cyclops.evilcraft.block;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.PushReaction;
 import org.cyclops.cyclopscore.config.ConfigurableProperty;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfig;
 import org.cyclops.evilcraft.EvilCraft;
@@ -29,7 +30,9 @@ public class BlockSpikedPlateConfig extends BlockConfig {
                         .strength(2.0F)
                         .sound(SoundType.STONE)
                         .noCollission()
-                        .isValidSpawn((state, level, pos, type) -> false)),
+                        .isValidSpawn((state, level, pos, type) -> false)
+                        .forceSolidOn()
+                        .pushReaction(PushReaction.DESTROY)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }
