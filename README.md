@@ -17,6 +17,7 @@ More gameplay information can be found on [CurseForge](https://www.curseforge.co
 * Before submitting a pull request containing a new feature, please discuss this first with one of the lead developers.
 * When fixing an accepted bug, make sure to declare this in the issue so that no duplicate fixes exist.
 * All code must comply to our coding conventions, be clean and must be well documented.
+* AI-assisted contributions are welcome, but they must be motivated by the need of a real human. Contributions from AI bots that scan issue trackers and make PRs just to increase their contribution count are not allowed. That is because it's easier for us maintainers to generate a PR with AI and review it, than it is to review an AI-generated PR by someone else.
 * Information on how to build this mod locally and how to set up your development environment can be found at the [wiki](https://github.com/CyclopsMC/EvilCraft/wiki/Development-Environment).
 
 ### Issues
