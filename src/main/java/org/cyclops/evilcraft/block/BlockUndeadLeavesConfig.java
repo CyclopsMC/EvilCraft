@@ -1,8 +1,11 @@
 package org.cyclops.evilcraft.block;
 
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import org.cyclops.cyclopscore.config.ConfigurableProperty;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfig;
 import org.cyclops.evilcraft.EvilCraft;
@@ -22,10 +25,16 @@ public class BlockUndeadLeavesConfig extends BlockConfig {
                 EvilCraft._instance,
             "undead_leaves",
                 eConfig -> new BlockUndeadLeaves(Block.Properties.of()
-                        .replaceable()
+                        .mapColor(MapColor.CRIMSON_HYPHAE)
                         .strength(0.5F)
                         .sound(SoundType.GRAVEL)
-                        .noOcclusion()),
+                        .noOcclusion()
+                        .isValidSpawn(Blocks::ocelotOrParrot)
+                        .isSuffocating((blockState, world, pos) -> false)
+                        .isViewBlocking((blockState, world, pos) -> false)
+                        .ignitedByLava()
+                        .pushReaction(PushReaction.DESTROY)
+                        .isRedstoneConductor((blockState, world, pos) -> false)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );
     }
