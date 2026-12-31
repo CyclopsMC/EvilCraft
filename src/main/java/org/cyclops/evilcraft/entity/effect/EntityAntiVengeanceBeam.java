@@ -23,6 +23,7 @@ import org.cyclops.evilcraft.entity.monster.EntityVengeanceSpirit;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Entity for the anti-vengeance beams.
@@ -88,12 +89,12 @@ public class EntityAntiVengeanceBeam extends ThrowableProjectile {
 
             for (Entity entity1 : list) {
                 if (entity1 instanceof EntityVengeanceSpirit) {
-                    float f = 0.3F;
-                    AABB axisalignedbb = entity1.getBoundingBox().inflate((double) f);
-                    EntityHitResult movingobjectposition1 = ProjectileUtil.getEntityHitResult(level(), this, vec3, vec31, axisalignedbb, (e) -> true);
+                    // Fixed margin, as vanilla's per-tick growing margin can engulf the beam, after which clip() finds no entry point
+                    AABB hitBox = entity1.getBoundingBox().inflate(0.3D);
+                    Optional<Vec3> hit = hitBox.contains(vec3) ? Optional.of(vec3) : hitBox.clip(vec3, vec31);
 
-                    if (movingobjectposition1 != null) {
-                        double d1 = vec3.distanceTo(movingobjectposition1.getLocation());
+                    if (hit.isPresent()) {
+                        double d1 = vec3.distanceTo(hit.get());
 
                         if (d1 < d0 || d0 == 0.0D) {
                             entity = entity1;

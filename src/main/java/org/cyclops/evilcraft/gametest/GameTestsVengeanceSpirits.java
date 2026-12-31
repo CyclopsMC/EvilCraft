@@ -21,6 +21,7 @@ import org.cyclops.evilcraft.Reference;
 import org.cyclops.evilcraft.RegistryEntries;
 import org.cyclops.evilcraft.block.BlockBoxOfEternalClosure;
 import org.cyclops.evilcraft.blockentity.BlockEntityBoxOfEternalClosure;
+import org.cyclops.evilcraft.entity.effect.EntityAntiVengeanceBeam;
 import org.cyclops.evilcraft.entity.monster.EntityVengeanceSpirit;
 
 import java.util.List;
@@ -56,6 +57,23 @@ public class GameTestsVengeanceSpirits {
             helper.assertTrue(box.hasSpirit(), "Box is empty");
             helper.assertValueEqual(box.getSpiritData().getInnerEntityType(), EntityType.ZOMBIE, "Box contains invalid entity type");
         });
+    }
+
+    @GameTest(template = TEMPLATE_EMPTY, timeoutTicks = 20, batch = "vengeance_spirits_9")
+    public void testVengeanceSpiritBeamStartingInsideSpirit(GameTestHelper helper) {
+        // Spawn spirit
+        EntityVengeanceSpirit spirit = helper.spawnWithNoFreeWill(RegistryEntries.ENTITY_VENGEANCE_SPIRIT.get(), POS.south().south());
+        spirit.setInnerEntityType(EntityType.ZOMBIE);
+
+        // Fire a beam from inside the spirit, as when a spirit moves into a beam between ticks
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(helper.absolutePos(POS.north()).getBottomCenter());
+        EntityAntiVengeanceBeam beam = new EntityAntiVengeanceBeam(helper.getLevel(), player);
+        beam.setPos(spirit.position().add(0, 0.5, 0));
+        beam.setDeltaMovement(0, 0, 0.5);
+        helper.getLevel().addFreshEntity(beam);
+
+        helper.succeedWhen(() -> helper.assertTrue(spirit.isFrozen(), "Spirit is not frozen"));
     }
 
     @GameTest(template = TEMPLATE_EMPTY, batch = "vengeance_spirits_1")
