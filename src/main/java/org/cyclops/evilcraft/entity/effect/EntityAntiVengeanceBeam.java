@@ -89,7 +89,7 @@ public class EntityAntiVengeanceBeam extends ThrowableProjectile {
 
             for (Entity entity1 : list) {
                 if (entity1 instanceof EntityVengeanceSpirit) {
-                    // Fixed margin, as vanilla's per-tick growing margin can engulf the beam, after which clip() finds no entry point
+                    // As vanilla's per-tick growing margin can become larger than the beam, we need to clip()
                     AABB hitBox = entity1.getBoundingBox().inflate(0.3D);
                     Optional<Vec3> hit = hitBox.contains(vec3) ? Optional.of(vec3) : hitBox.clip(vec3, vec31);
 
